@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ניהול משתמשים · מעבדת Windows Server</title>
+<link rel="stylesheet" href="/assets/auth.css">
+</head>
+<body class="admin">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="prompt">PS C:\&gt;</span> מעבדת Windows Server</a>
+    <span class="grow"></span>
+    <span class="who" id="who"></span>
+    <a class="btn ghost sm" href="/">לאתר הלימוד</a>
+    <button class="btn ghost sm" id="out">יציאה</button>
+  </div>
+</header>
+<main class="wrap">
+  <header>
+    <h1>ניהול משתמשים והתקדמות</h1>
+    <p>מי יכול להיכנס לאתר, וכמה כל אחד התקדם. ההתקדמות מתעדכנת אוטומטית בזמן שהעובדים לומדים.</p>
+  </header>
+  <div class="stats" id="stats"></div>
+
+  <section class="card" aria-labelledby="hUsers">
+    <div class="card-head"><h2 id="hUsers">משתמשים</h2><span class="fine" id="usersNote"></span><span style="flex:1"></span><button class="btn ghost sm" id="refresh">רענון</button></div>
+    <div class="table-wrap">
+      <table id="users">
+        <thead><tr><th>משתמש</th><th>מצב</th><th>ביקור אחרון</th><th>שיעורים</th><th>משימות</th><th>תקלות</th><th>מעבדת Hyper-V</th><th>בחנים (נענו)</th><th>AZ-104</th><th>חקירות</th><th>עדכון אחרון</th><th><span class="sr">פעולות</span></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="hAdd">
+    <h2 id="hAdd">הוספת משתמש</h2>
+    <form class="add-form" id="add" novalidate>
+      <label class="field">מייל<input id="aMail" type="text" inputmode="email" dir="ltr" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="dana@example.com"></label>
+      <label class="field">שם<input id="aName" type="text" maxlength="40" placeholder="דנה לוי, תמיכה"></label>
+      <label class="field">תפקיד<select id="aRole"><option value="learner">לומד</option><option value="admin">מנהל</option></select></label>
+      <button class="btn" type="submit">הוספה</button>
+    </form>
+    <p class="err" id="aErr" role="alert"></p>
+    <p class="fine">אין סיסמה לשלוח: העובד נכנס לכתובת האתר, מקליד את המייל שלו ומקבל קוד חד-פעמי מ-Cloudflare. המייל צריך להיות מותר גם במדיניות של Cloudflare Access (ראו README, שלב 4).</p>
+  </section>
+
+  <section class="card" aria-labelledby="hAudit">
+    <div class="card-head"><h2 id="hAudit">יומן</h2><span class="fine">כניסות, ניסיונות כניסה בלי הרשאה ופעולות ניהול. 300 האחרונים, החדש למעלה.</span></div>
+    <div class="table-wrap">
+      <table class="audit" id="audit">
+        <thead><tr><th>זמן</th><th>אירוע</th><th>מי</th><th>על מי</th><th>כתובת</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script src="/assets/common.js"></script>
+<script src="/assets/admin-cf.js"></script>
+</body>
+</html>

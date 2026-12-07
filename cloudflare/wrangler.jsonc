@@ -1,0 +1,28 @@
+// Cloudflare Worker for מעבדת Windows Server. Fill in the three values marked FILL, then deploy
+// (see README.md). Comments are allowed in this file.
+{
+  "name": "wsa-lab",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,      // no extra version URLs that would need their own Access rule
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,   // every request passes the sign-in check first
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "wsa-lab",
+      "database_id": "FILL: the id printed by `npx wrangler d1 create wsa-lab`"
+    }
+  ],
+  "vars": {
+    "TEAM_DOMAIN": "FILL: https://<your-team>.cloudflareaccess.com",
+    "POLICY_AUD": "FILL: the AUD tag shown when you enable Cloudflare Access",
+    "ADMIN_EMAILS": "FILL: your-email@example.com"
+  }
+}
